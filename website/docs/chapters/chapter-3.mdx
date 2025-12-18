@@ -1,0 +1,141 @@
+---
+sidebar_position: 3
+slug: perception-and-sensing
+title: "Chapter 3: Perception and Sensing"
+description: "How robots perceive and understand their environment through sensors and AI"
+---
+
+import TranslateWidget from '@site/src/components/TranslateWidget';
+
+<TranslateWidget chapterSlug="perception-and-sensing" />
+
+# Chapter 3: Perception and Sensing
+
+Perception is the foundation of intelligent behavior. This chapter covers how robots sense their environment and extract meaningful information for decision-making.
+
+## Learning Objectives
+
+By the end of this chapter, you will be able to:
+- Understand different sensor modalities and their capabilities
+- Explain sensor fusion techniques
+- Describe computer vision fundamentals for robotics
+- Apply state estimation methods
+
+## The Perception Pipeline
+
+Robot perception follows a general pipeline:
+
+```
+Raw Sensor Data → Preprocessing → Feature Extraction →
+    → Recognition/Detection → State Estimation → World Model
+```
+
+Each stage transforms data into more useful representations.
+
+## Vision Systems
+
+### Camera Types
+
+**RGB Cameras**
+- Standard color images
+- High resolution available
+- Affected by lighting conditions
+
+**Depth Cameras**
+- Structured light (Intel RealSense)
+- Time-of-flight (Azure Kinect)
+- Direct 3D measurements
+
+### Computer Vision Tasks
+
+Key vision tasks for robotics:
+
+**Object Detection**
+- Locating objects in images
+- Methods: YOLO, Faster R-CNN
+
+**Semantic Segmentation**
+- Pixel-level classification
+- Methods: DeepLab, Mask R-CNN
+
+**Visual SLAM**
+- Simultaneous localization and mapping
+- Methods: ORB-SLAM, LSD-SLAM
+
+## Depth Sensing
+
+### LIDAR
+
+Light Detection and Ranging:
+
+- Active sensing (emits light)
+- Long range (100+ meters)
+- High accuracy
+- Works in darkness
+
+### Stereo Vision
+
+Uses two cameras like human eyes:
+
+- Passive sensing
+- Dense depth maps
+- Requires texture in scene
+
+## Sensor Fusion
+
+Combining multiple sensors improves perception.
+
+### Why Fuse Sensors?
+
+- **Redundancy**: Backup if one fails
+- **Complementarity**: Different strengths
+- **Accuracy**: Reduce uncertainty
+
+### Kalman Filter
+
+Optimal for linear, Gaussian systems:
+- Predicts and updates state
+- Widely used for tracking
+
+## State Estimation
+
+Estimating robot and world state from noisy sensors.
+
+### Localization
+
+Determining robot position:
+
+- **Dead reckoning**: Integrate motion
+- **Landmark-based**: Recognize known features
+- **Map-based**: Match to existing map
+
+### SLAM
+
+Simultaneous Localization and Mapping:
+
+**Problem**: Need map to localize, need position to build map
+
+**Approaches:**
+- EKF-SLAM
+- Particle Filter
+- Graph-based optimization
+
+## Summary
+
+Robot perception transforms raw sensor data into actionable information through:
+- Multiple sensor modalities
+- Fusion techniques
+- State estimation
+- Neural networks
+
+## Key Takeaways
+
+1. Different sensors have complementary strengths
+2. Sensor fusion improves reliability and accuracy
+3. State estimation is fundamental to robotics
+4. Deep learning has revolutionized perception
+
+## Further Reading
+
+- Thrun, Burgard & Fox, "Probabilistic Robotics" (2005)
+- Szeliski, "Computer Vision: Algorithms and Applications" (2022)

@@ -1,0 +1,24 @@
+[build]
+builder = "nixpacks"
+
+[build.nixpacks]
+providers = ["python"]
+
+[deploy]
+startCommand = "uvicorn src.main:app --host 0.0.0.0 --port $PORT"
+healthcheckPath = "/health"
+healthcheckTimeout = 100
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
+
+[env]
+# Set in Railway dashboard, not here (security)
+# DATABASE_URL = "..."
+# QDRANT_URL = "..."
+# QDRANT_API_KEY = "..."
+# JWT_SECRET = "..."
+# OPENAI_API_KEY = "..."
+
+# Non-sensitive defaults
+LOG_LEVEL = "INFO"
+DEBUG = "false"

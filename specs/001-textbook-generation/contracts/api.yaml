@@ -1,0 +1,760 @@
+openapi: 3.0.3
+info:
+  title: AI-Native Textbook API
+  description: Backend API for the Physical AI & Humanoid Robotics interactive textbook
+  version: 1.0.0
+
+servers:
+  - url: https://api.textbook.railway.app
+    description: Production (Railway)
+  - url: http://localhost:8000
+    description: Local development
+
+tags:
+  - name: Auth
+    description: User authentication endpoints
+  - name: Chapters
+    description: Textbook chapter content
+  - name: Chat
+    description: RAG chatbot interactions
+  - name: Quiz
+    description: Quiz and assessment endpoints
+  - name: Progress
+    description: User reading progress
+  - name: Translation
+    description: Urdu translation endpoints
+  - name: Health
+    description: Service health checks
+
+paths:
+  # Health Check
+  /health:
+    get:
+      tags: [Health]
+      summary: Health check endpoint
+      operationId: healthCheck
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  # Authentication
+  /auth/signup:
+    post:
+      tags: [Auth]
+      summary: Register new user
+      operationId: signup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignupRequest'
+      responses:
+        '201':
+          description: User created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Email already exists
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: User login
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Invalid credentials
+
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: User logout
+      operationId: logout
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Logout successful
+        '401':
+          description: Unauthorized
+
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Get current user profile
+      operationId: getCurrentUser
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '401':
+          description: Unauthorized
+
+  /auth/profile:
+    patch:
+      tags: [Auth]
+      summary: Update user profile
+      operationId: updateProfile
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProfileRequest'
+      responses:
+        '200':
+          description: Profile updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '401':
+          description: Unauthorized
+
+  # Chapters
+  /chapters:
+    get:
+      tags: [Chapters]
+      summary: List all chapters
+      operationId: listChapters
+      responses:
+        '200':
+          description: List of chapters
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ChapterSummary'
+
+  /chapters/{slug}:
+    get:
+      tags: [Chapters]
+      summary: Get chapter content
+      operationId: getChapter
+      security:
+        - bearerAuth: []
+        - {}  # Also allow anonymous
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+          example: introduction-to-physical-ai
+      responses:
+        '200':
+          description: Chapter content (personalized if authenticated)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Chapter'
+        '404':
+          description: Chapter not found
+
+  /chapters/{slug}/summary:
+    get:
+      tags: [Chapters]
+      summary: Get chapter summary
+      operationId: getChapterSummary
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Chapter summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChapterSummaryContent'
+        '404':
+          description: Chapter not found
+
+  # Chat / RAG
+  /chat:
+    post:
+      tags: [Chat]
+      summary: Ask the chatbot a question
+      operationId: askQuestion
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+      responses:
+        '200':
+          description: Chatbot response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatResponse'
+        '401':
+          description: Unauthorized
+
+  /chat/history:
+    get:
+      tags: [Chat]
+      summary: Get chat history
+      operationId: getChatHistory
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: chapter_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Chat history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ChatMessage'
+
+  # Quiz
+  /chapters/{slug}/quiz:
+    get:
+      tags: [Quiz]
+      summary: Get quiz for chapter
+      operationId: getQuiz
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Quiz questions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quiz'
+        '404':
+          description: Quiz not found
+
+  /chapters/{slug}/quiz/submit:
+    post:
+      tags: [Quiz]
+      summary: Submit quiz answers
+      operationId: submitQuiz
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuizSubmission'
+      responses:
+        '200':
+          description: Quiz results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuizResult'
+        '401':
+          description: Unauthorized
+
+  /quiz/attempts:
+    get:
+      tags: [Quiz]
+      summary: Get user's quiz attempts
+      operationId: getQuizAttempts
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of quiz attempts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/QuizAttempt'
+
+  # Progress
+  /progress:
+    get:
+      tags: [Progress]
+      summary: Get overall reading progress
+      operationId: getProgress
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Reading progress
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OverallProgress'
+
+  /progress/{chapter_slug}:
+    post:
+      tags: [Progress]
+      summary: Update chapter progress
+      operationId: updateProgress
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: chapter_slug
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProgressUpdate'
+      responses:
+        '200':
+          description: Progress updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChapterProgress'
+
+  # Translation
+  /chapters/{slug}/translate:
+    get:
+      tags: [Translation]
+      summary: Get Urdu translation of chapter
+      operationId: translateChapter
+      security:
+        - bearerAuth: []
+        - {}
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Translated chapter content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranslatedChapter'
+        '404':
+          description: Chapter not found
+        '503':
+          description: Translation service unavailable
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    # Health
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: healthy
+        version:
+          type: string
+          example: 1.0.0
+        database:
+          type: string
+          example: connected
+        qdrant:
+          type: string
+          example: connected
+
+    # Auth
+    SignupRequest:
+      type: object
+      required: [email, password, name]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+        name:
+          type: string
+        expertise_level:
+          type: string
+          enum: [beginner, intermediate, expert]
+          default: beginner
+        programming_experience:
+          type: boolean
+          default: false
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+        user:
+          $ref: '#/components/schemas/UserProfile'
+
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+        name:
+          type: string
+        expertise_level:
+          type: string
+          enum: [beginner, intermediate, expert]
+        programming_experience:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+
+    UpdateProfileRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        expertise_level:
+          type: string
+          enum: [beginner, intermediate, expert]
+        programming_experience:
+          type: boolean
+
+    # Chapters
+    ChapterSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        order:
+          type: integer
+        title:
+          type: string
+        slug:
+          type: string
+        estimated_read_time:
+          type: integer
+          description: Minutes to read
+
+    Chapter:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        order:
+          type: integer
+        title:
+          type: string
+        slug:
+          type: string
+        content:
+          type: string
+          description: MDX content (personalized based on user level)
+        estimated_read_time:
+          type: integer
+
+    ChapterSummaryContent:
+      type: object
+      properties:
+        chapter_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        summary:
+          type: string
+        key_points:
+          type: array
+          items:
+            type: string
+
+    # Chat
+    ChatRequest:
+      type: object
+      required: [query]
+      properties:
+        query:
+          type: string
+          maxLength: 1000
+        chapter_id:
+          type: string
+          format: uuid
+          description: Optional chapter context
+
+    ChatResponse:
+      type: object
+      properties:
+        response:
+          type: string
+        citations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Citation'
+        is_grounded:
+          type: boolean
+          description: Whether answer comes from book content
+
+    Citation:
+      type: object
+      properties:
+        chapter_title:
+          type: string
+        section_title:
+          type: string
+        excerpt:
+          type: string
+
+    ChatMessage:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        query:
+          type: string
+        response:
+          type: string
+        citations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Citation'
+        created_at:
+          type: string
+          format: date-time
+
+    # Quiz
+    Quiz:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        chapter_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Question'
+
+    Question:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        question_text:
+          type: string
+        options:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+                enum: [a, b, c, d]
+              text:
+                type: string
+
+    QuizSubmission:
+      type: object
+      required: [answers]
+      properties:
+        answers:
+          type: object
+          additionalProperties:
+            type: string
+          description: Map of question_id to answer (a/b/c/d)
+
+    QuizResult:
+      type: object
+      properties:
+        score:
+          type: integer
+        total:
+          type: integer
+        percentage:
+          type: number
+        results:
+          type: array
+          items:
+            type: object
+            properties:
+              question_id:
+                type: string
+                format: uuid
+              correct:
+                type: boolean
+              user_answer:
+                type: string
+              correct_answer:
+                type: string
+              explanation:
+                type: string
+
+    QuizAttempt:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        quiz_id:
+          type: string
+          format: uuid
+        chapter_title:
+          type: string
+        score:
+          type: integer
+        total:
+          type: integer
+        completed_at:
+          type: string
+          format: date-time
+
+    # Progress
+    OverallProgress:
+      type: object
+      properties:
+        total_chapters:
+          type: integer
+        completed_chapters:
+          type: integer
+        total_time_spent:
+          type: integer
+          description: Seconds
+        chapters:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChapterProgress'
+
+    ChapterProgress:
+      type: object
+      properties:
+        chapter_id:
+          type: string
+          format: uuid
+        chapter_title:
+          type: string
+        completed:
+          type: boolean
+        last_position:
+          type: integer
+          description: Scroll percentage (0-100)
+        time_spent:
+          type: integer
+          description: Seconds
+
+    ProgressUpdate:
+      type: object
+      properties:
+        last_position:
+          type: integer
+          minimum: 0
+          maximum: 100
+        time_spent:
+          type: integer
+          description: Additional seconds to add
+        completed:
+          type: boolean
+
+    # Translation
+    TranslatedChapter:
+      type: object
+      properties:
+        chapter_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        content:
+          type: string
+          description: Urdu translated content
+        language:
+          type: string
+          example: ur
+
+    # Error
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+        details:
+          type: object

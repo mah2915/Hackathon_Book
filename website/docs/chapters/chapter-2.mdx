@@ -1,0 +1,157 @@
+---
+sidebar_position: 2
+slug: humanoid-robot-anatomy
+title: "Chapter 2: Humanoid Robot Anatomy"
+description: "Understanding the mechanical structure and components of humanoid robots"
+---
+
+import TranslateWidget from '@site/src/components/TranslateWidget';
+
+<TranslateWidget chapterSlug="humanoid-robot-anatomy" />
+
+# Chapter 2: Humanoid Robot Anatomy
+
+Humanoid robots are designed to mimic human form and function. This chapter explores the mechanical systems, sensors, and actuators that comprise a humanoid robot.
+
+## Learning Objectives
+
+By the end of this chapter, you will be able to:
+- Identify the major structural components of humanoid robots
+- Understand different types of actuators and their trade-offs
+- Explain how sensors enable robot perception
+- Describe the power and computing requirements
+
+## Structural Design
+
+### Skeletal Structure
+
+The skeleton provides the structural framework for a humanoid robot:
+
+- **Torso**: Houses computing, power, and core actuators
+- **Limbs**: Arms and legs with multiple degrees of freedom
+- **Joints**: Enable articulated movement
+- **End effectors**: Hands and feet for manipulation and locomotion
+
+### Degrees of Freedom (DoF)
+
+A typical humanoid robot has 30-50 degrees of freedom:
+
+| Body Part | Typical DoF |
+|-----------|-------------|
+| Head/Neck | 2-3 |
+| Each Arm | 6-7 |
+| Torso | 2-3 |
+| Each Leg | 6 |
+| Each Hand | 12-20 |
+
+### Materials
+
+Modern humanoid robots use:
+
+- **Aluminum alloys**: Lightweight structural components
+- **Carbon fiber**: High strength-to-weight ratio parts
+- **Titanium**: High-stress joints and actuators
+- **Soft materials**: Compliant covers and grippers
+
+## Actuators
+
+Actuators convert energy into physical motion. Each type has distinct characteristics.
+
+### Electric Motors
+
+The most common actuator type in humanoids:
+
+**Advantages:**
+- Precise control
+- High efficiency
+- Clean operation
+
+**Types:**
+- DC brushless motors
+- Servo motors
+- Stepper motors
+
+### Hydraulic Actuators
+
+Used when high force is required (e.g., Boston Dynamics Atlas):
+
+**Advantages:**
+- Very high force density
+- Smooth motion
+
+**Disadvantages:**
+- Require hydraulic pumps
+- Potential for leaks
+- Noisy operation
+
+### Series Elastic Actuators (SEA)
+
+Include a spring element between motor and load:
+
+**Advantages:**
+- Force sensing capability
+- Energy storage
+- Safer human interaction
+- Shock absorption
+
+## Sensors
+
+Sensors provide the robot with information about itself and its environment.
+
+### Proprioceptive Sensors
+
+Measure internal state:
+
+- **Joint encoders**: Position and velocity
+- **IMU (Inertial Measurement Unit)**: Orientation and acceleration
+- **Force/torque sensors**: Interaction forces
+
+### Exteroceptive Sensors
+
+Measure external environment:
+
+- **Cameras**: Visual information (RGB, depth)
+- **LIDAR**: 3D point clouds
+- **Tactile sensors**: Contact and pressure
+
+## Power Systems
+
+Humanoid robots face significant power challenges.
+
+### Battery Technology
+
+Current options:
+
+| Type | Energy Density | Notes |
+|------|---------------|-------|
+| Li-ion | High | Most common |
+| LiPo | Higher | Lighter, requires care |
+| Li-Fe | Medium | Safer, heavier |
+
+### Power Budget
+
+A typical humanoid robot power budget:
+
+- **Walking**: 200-500W
+- **Running**: 1-3kW
+- **Computing**: 50-200W
+
+## Summary
+
+Humanoid robot anatomy integrates:
+- Mechanical structure providing form and support
+- Actuators enabling movement
+- Sensors providing perception
+- Power systems for energy
+
+## Key Takeaways
+
+1. Humanoid structure mimics human anatomy with joints and limbs
+2. Actuator selection involves trade-offs between force, speed, and safety
+3. Multiple sensor types enable comprehensive perception
+4. Power and computing remain significant design constraints
+
+## Further Reading
+
+- Kajita & Espiau, "Legged Robots" in Springer Handbook of Robotics
+- Boston Dynamics technical publications

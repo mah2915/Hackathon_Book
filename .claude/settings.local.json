@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -ExecutionPolicy Bypass -File:*)",
+      "Bash(python:*)",
+      "Bash(curl:*)",
+      "Bash(powershell -Command:*)",
+      "Bash(dir:*)",
+      "Bash(\"backend/venv/Scripts/python.exe\" check_chapters.py)",
+      "Bash(\"backend/venv/Scripts/python.exe\" -c \"import sys; sys.path.insert(0, ''.''); sys.path.insert(0, ''backend''); from dotenv import load_dotenv; load_dotenv(''backend/.env''); exec(open(''rag/indexer/index_chapters.py'').read().replace(''if __name__ == \"\"__main__\"\":'', ''if False:'').replace(''def main():'', ''def main_disabled():'') + ''\\nimport asyncio; asyncio.run(index_all_chapters(recreate=True))'')\")",
+      "Bash(\"backend/venv/Scripts/python.exe\" run_indexer.py)",
+      "Bash(npm install:*)",
+      "Bash(bonsai start:*)",
+      "Bash(bonsai --help:*)",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkOTVkZDE3ZC00MWFjLTQ1ZGItYmUxNC03ZmFjNjI2MzlmY2IiLCJlbWFpbCI6InRlc3RAdGVzdC5jb20iLCJleHAiOjE3NjYwNTg4MTUsImlhdCI6MTc2NTk3MjQxNX0.ZYAbYWXNeYPcq9yrk1AyQWSin-zaPM0faBF7qwtYI4o\")",
+      "Bash(taskkill /F /IM python.exe taskkill /F /IM uvicorn.exe netstat -ano)",
+      "Bash(findstr :8000 sleep 2 echo \"Port 8000 should be free now\")",
+      "Bash(taskkill:*)",
+      "Bash(start //B python -m uvicorn src.main:app --host 127.0.0.1 --port 8000)",
+      "Bash(ping:*)",
+      "Bash(pip show:*)",
+      "Bash(findstr:*)",
+      "Bash(pip install:*)",
+      "Bash(move:*)",
+      "Bash(move chapter-2.md chapter-2.mdx)",
+      "Bash(git add:*)"
+    ]
+  }
+}

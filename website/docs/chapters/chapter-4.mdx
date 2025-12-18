@@ -1,0 +1,171 @@
+---
+sidebar_position: 4
+slug: motion-planning-and-control
+title: "Chapter 4: Motion Planning and Control"
+description: "Algorithms and techniques for robot movement planning and execution"
+---
+
+import TranslateWidget from '@site/src/components/TranslateWidget';
+
+<TranslateWidget chapterSlug="motion-planning-and-control" />
+
+# Chapter 4: Motion Planning and Control
+
+How robots plan and execute movements in the physical world. This chapter covers the algorithms that enable robots to navigate, manipulate objects, and maintain stability.
+
+## Learning Objectives
+
+By the end of this chapter, you will be able to:
+- Understand configuration space and motion planning
+- Apply path planning algorithms
+- Design feedback control systems
+- Explain trajectory optimization techniques
+
+## Configuration Space
+
+### What is Configuration Space?
+
+Configuration space (C-space) represents all possible robot configurations:
+
+- **Position**: Location in 3D space
+- **Orientation**: Rotation angles
+- **Joint angles**: For articulated robots
+
+A 6-DoF robot arm has a 6-dimensional C-space.
+
+### Free Space vs Obstacles
+
+- **C-free**: Valid configurations (no collisions)
+- **C-obstacle**: Invalid configurations (collisions)
+- Motion planning finds paths through C-free
+
+## Path Planning
+
+### Graph-Based Methods
+
+**Dijkstra's Algorithm**
+- Finds shortest path in weighted graph
+- Explores all directions equally
+- Guarantees optimal path
+
+**A* Algorithm**
+- Uses heuristic to guide search
+- More efficient than Dijkstra
+- Optimal with admissible heuristic
+
+### Sampling-Based Methods
+
+**RRT (Rapidly-exploring Random Trees)**
+- Randomly samples C-space
+- Grows tree toward samples
+- Good for high-dimensional spaces
+
+**PRM (Probabilistic Roadmap)**
+- Pre-computes roadmap of C-space
+- Fast queries after construction
+- Good for multiple queries
+
+## Trajectory Optimization
+
+### From Path to Trajectory
+
+A trajectory adds timing to a path:
+- When to be at each point
+- Velocity at each point
+- Acceleration limits
+
+### Optimization Objectives
+
+- Minimize time
+- Minimize energy
+- Minimize jerk (smoothness)
+- Avoid obstacles
+
+### Methods
+
+**Direct Collocation**
+- Discretize trajectory
+- Optimize all points simultaneously
+
+**iLQR (Iterative Linear Quadratic Regulator)**
+- Linearize dynamics
+- Iteratively improve trajectory
+
+## Control Systems
+
+### Feedback Control
+
+**PID Control**
+```
+u(t) = Kp*e(t) + Ki*integral(e) + Kd*derivative(e)
+```
+
+Components:
+- **P (Proportional)**: React to current error
+- **I (Integral)**: Eliminate steady-state error
+- **D (Derivative)**: Dampen oscillations
+
+### Model Predictive Control (MPC)
+
+- Predicts future states
+- Optimizes control sequence
+- Re-plans at each step
+- Handles constraints
+
+## Bipedal Walking
+
+### Zero Moment Point (ZMP)
+
+For stable walking, ZMP must stay within support polygon:
+- Support polygon: convex hull of foot contacts
+- ZMP: point where ground reaction forces sum to zero moment
+
+### Gait Generation
+
+**Walking phases:**
+1. Single support (one foot)
+2. Double support (both feet)
+3. Swing phase (moving foot)
+4. Stance phase (supporting foot)
+
+### Dynamic Walking
+
+Modern humanoids use dynamic walking:
+- Controlled falling forward
+- More energy efficient
+- Faster speeds possible
+
+## Manipulation
+
+### Grasp Planning
+
+Finding stable grasps:
+- Contact points on object
+- Force closure (resist any wrench)
+- Hand kinematics constraints
+
+### Task and Motion Planning (TAMP)
+
+Combines:
+- High-level task planning (what to do)
+- Low-level motion planning (how to do it)
+
+## Summary
+
+Motion planning and control enable robots to:
+- Find collision-free paths through environments
+- Generate smooth, efficient trajectories
+- Execute movements with feedback control
+- Walk, manipulate, and interact physically
+
+## Key Takeaways
+
+1. Configuration space is fundamental to motion planning
+2. Sampling-based planners scale to high dimensions
+3. Feedback control ensures accurate execution
+4. Bipedal walking requires dynamic balance control
+
+## Further Reading
+
+- LaValle, "Planning Algorithms" (2006)
+- Murray, Li & Sastry, "A Mathematical Introduction to Robotic Manipulation" (1994)

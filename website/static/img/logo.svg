@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="45" fill="#2563eb" />
+
+  <!-- Robot head outline -->
+  <rect x="30" y="25" width="40" height="35" rx="5" fill="#ffffff" />
+
+  <!-- Robot eyes -->
+  <circle cx="40" cy="40" r="5" fill="#2563eb" />
+  <circle cx="60" cy="40" r="5" fill="#2563eb" />
+
+  <!-- Robot eye glow (AI indicator) -->
+  <circle cx="41" cy="39" r="2" fill="#93c5fd" />
+  <circle cx="61" cy="39" r="2" fill="#93c5fd" />
+
+  <!-- Robot mouth/speaker grille -->
+  <rect x="38" y="50" width="24" height="3" rx="1" fill="#2563eb" />
+  <rect x="38" y="55" width="24" height="2" rx="1" fill="#2563eb" opacity="0.6" />
+
+  <!-- Robot antenna -->
+  <line x1="50" y1="25" x2="50" y2="15" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+  <circle cx="50" cy="13" r="4" fill="#60a5fa" />
+
+  <!-- Robot body hint -->
+  <rect x="35" y="62" width="30" height="15" rx="3" fill="#ffffff" />
+
+  <!-- Circuit pattern on body -->
+  <line x1="42" y1="67" x2="42" y2="72" stroke="#2563eb" stroke-width="2" stroke-linecap="round" />
+  <line x1="50" y1="65" x2="50" y2="74" stroke="#2563eb" stroke-width="2" stroke-linecap="round" />
+  <line x1="58" y1="67" x2="58" y2="72" stroke="#2563eb" stroke-width="2" stroke-linecap="round" />
+
+  <!-- AI brain waves -->
+  <path d="M22 35 Q25 32 28 35" stroke="#60a5fa" stroke-width="2" fill="none" opacity="0.8" />
+  <path d="M20 42 Q24 38 28 42" stroke="#60a5fa" stroke-width="2" fill="none" opacity="0.6" />
+  <path d="M72 35 Q75 32 78 35" stroke="#60a5fa" stroke-width="2" fill="none" opacity="0.8" />
+  <path d="M72 42 Q76 38 80 42" stroke="#60a5fa" stroke-width="2" fill="none" opacity="0.6" />
+</svg>
